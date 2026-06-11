@@ -1,0 +1,244 @@
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap");
+
+.login-bg {
+  min-height: 100vh;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* grade de fundo decorativa */
+.login-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: 0.35;
+}
+
+.login-card {
+  position: relative;
+  z-index: 1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 3rem 3.5rem;
+  width: min(520px, 92vw);
+  animation: fadeUp 0.5s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.login-logo {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  margin-bottom: 4px;
+}
+
+.logo-talk {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 4rem;
+  letter-spacing: 0.12em;
+  color: var(--fg);
+  line-height: 1;
+}
+
+.logo-dot {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 4rem;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.login-sub {
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 300;
+  color: var(--muted);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 2.5rem;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.login-toggle {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.login-toggle button {
+  flex: 1;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.82rem;
+  padding: 0.65rem 0;
+  cursor: pointer;
+  transition: all 0.15s;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.login-toggle button:hover {
+  border-color: var(--fg);
+  color: var(--fg);
+}
+
+.login-toggle button.ativo {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #000;
+  font-weight: 500;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.field label {
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.field input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  color: var(--fg);
+  font-family: "DM Sans", sans-serif;
+  font-size: 1rem;
+  padding: 0.6rem 0;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.field input::placeholder { color: var(--muted); }
+.field input:focus { border-bottom-color: var(--accent); }
+
+.salas-ativas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: -0.2rem;
+}
+
+.salas-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.salas-label {
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.salas-refresh {
+  background: transparent;
+  border: none;
+  color: var(--accent);
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.75rem;
+  cursor: pointer;
+  padding: 0;
+}
+
+.salas-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  max-height: 200px;
+  overflow: auto;
+  padding-right: 0.1rem;
+}
+
+.sala-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--fg);
+  font-family: "DM Sans", sans-serif;
+  padding: 0.8rem 0.9rem;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.sala-card:hover {
+  border-color: var(--fg);
+  transform: translateY(-1px);
+}
+
+.sala-card.ativa {
+  border-color: var(--accent);
+  background: rgba(181, 255, 94, 0.08);
+}
+
+.sala-card-nome {
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.sala-card-usuarios {
+  font-size: 0.72rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.salas-vazio {
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.login-erro {
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.8rem;
+  color: #ff4d4d;
+  margin: 0;
+}
+
+.btn-entrar {
+  background: var(--fg);
+  border: none;
+  color: var(--bg);
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.25rem;
+  letter-spacing: 0.15em;
+  padding: 0.9rem;
+  cursor: pointer;
+  transition: opacity 0.15s;
+  margin-top: 0.5rem;
+}
+
+.btn-entrar:hover { opacity: 0.85; }
